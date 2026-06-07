@@ -678,7 +678,7 @@ TEST(NodeTest, FloatingPrecisionNanFloat) {
 TEST(NodeTest, FloatingPrecisionDouble) {
   const double x = 0.123456789;
   Node node = Node(x);
-  EXPECT_EQ(x, node.as<double>());
+  EXPECT_DOUBLE_EQ(x, node.as<double>());
 }
 
 TEST(NodeTest, FloatingPrecisionPositiveInfinityDouble) {
