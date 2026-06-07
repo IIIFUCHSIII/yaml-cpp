@@ -25,6 +25,8 @@ ALL_DEPENDENCIES = $(NAME)_all
 CFLAGS += $(FLAGS)
 LDFLAGS += -Wl,--build-id=md5
 
+BUILD_TESTING ?= OFF
+
 include $(MKFILES_ROOT)/qtargets.mk
 
 #Search paths for all of CMake's find_* functions --
@@ -58,6 +60,8 @@ CMAKE_ARGS = -DCMAKE_TOOLCHAIN_FILE=$(PROJECT_ROOT)/qnx.nto.toolchain.cmake \
              -DEXTRA_CMAKE_C_FLAGS="$(CFLAGS)" \
              -DEXTRA_CMAKE_CXX_FLAGS="$(CFLAGS)" \
              -DEXTRA_CMAKE_LINKER_FLAGS="$(LDFLAGS)" \
+             -DBUILD_SHARED_LIBS=ON \
+             -DYAML_CPP_BUILD_TESTS=$(BUILD_TESTING) \
              -DGCC_VER=${GCC_VER}
 
 MAKE_ARGS ?= -j $(firstword $(JLEVEL) 4)
