@@ -27,6 +27,11 @@ LDFLAGS += -Wl,--build-id=md5
 
 BUILD_TESTING ?= OFF
 
+ifeq ($(BUILD_TESTING),ON)
+    CFLAGS += -Wno-narrowing
+    LDFLAGS += -lregex
+endif
+
 include $(MKFILES_ROOT)/qtargets.mk
 
 #Search paths for all of CMake's find_* functions --
